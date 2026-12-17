@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>My Projects</h1>
+{% for p in projects %}
+<div class="card">
+<h3>{{ p.title }}</h3>
+<p>{{ p.description }}</p>
+<p><b>Tech:</b> {{ p.tech_used }}</p>
+<a href="{{ p.github_link }}">View on GitHub</a>
+</div>
+{% empty %}
+<p>No projects yet. Add from Admin Panel.</p>
+{% endfor %}
+{% endblock %}
