@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<center>
+<h1>Hi, I'm Sasibala 👋</h1>
+<h3 style="color:#6C63FF;">Python Developer | Django Developer</h3>
+<p>I build clean, simple and powerful web applications using Python & Django.</p>
+<a class="btn" href="/projects/">View My Projects</a>
+<a class="btn" href="/contact/">Hire Me</a>
+</center>
+
+<h2>My Skills</h2>
+{% for skill in skills %}
+<div class="card">
+<b>{{ skill.name }}</b> - {{ skill.level }}%
+<div style="background:#eee; height:10px; border-radius:10px;">
+<div style="background:#6C63FF; width:{{ skill.level }}%; height:10px; border-radius:10px;"></div>
+</div>
+</div>
+{% empty %}
+<p>Add skills from Admin Panel</p>
+{% endfor %}
+
+<h2>Latest Projects</h2>
+{% for p in projects %}
+<div class="card">
+<h3>{{ p.title }}</h3>
+<p>{{ p.description }}</p>
+<p><b>Tech:</b> {{ p.tech_used }}</p>
+<a href="{{ p.github_link }}">GitHub Link</a>
+</div>
+{% endfor %}
+{% endblock %}
